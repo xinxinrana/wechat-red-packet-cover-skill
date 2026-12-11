@@ -24,7 +24,7 @@
 | 文件 | 用途 |
 |---|---|
 | `wechat-red-packet-cover-skill-v1.0.0.zip` | 完整 Skill 发行包，含文档、脚本、原始模板和参考图 |
-| `红包封面设计模板-2026最新版.zip` | 用户提供的原始压缩包，原样保留 |
+| `wechat-red-packet-cover-originals-2026.zip` | 用户提供的原始压缩包，原样保留；发行资产使用英文文件名 |
 | `SHA256SUMS.txt` | 发行文件 SHA-256 校验值 |
 
 ## 安装
@@ -94,6 +94,7 @@ wechat-red-packet-cover/
 ├── scripts/
 │   ├── inspect_psd.py
 │   ├── verify_assets.py
+│   ├── build_release.py
 │   └── requirements.txt
 ├── tests/
 │   └── test_verify_assets.py
@@ -156,6 +157,14 @@ python3 -m venv .venv
 ```
 
 视频检查需要 `ffprobe`（FFmpeg 的一部分）。脚本只读取本地文件，不访问网络、不上传素材。
+
+## 构建发行包
+
+```bash
+python3 scripts/build_release.py --original-zip '/path/to/红包封面设计模板-2026最新版.zip' --version 1.0.0
+```
+
+生成的完整 Skill 包、英文命名的原始模板包和 `SHA256SUMS.txt` 位于 `dist/`。
 
 ## 测试
 
