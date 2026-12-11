@@ -1,0 +1,25 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/inspect_psd.py original --output build/psd-report.json
+      - name: Validate documentation and source assets
+        run: |
+          test -f SKILL.md
+          test -f original/红包封面设计模板-2026最新版/红包封面制作规范.pdf
+          test "$(find original -name '*.psd' | wc -l)" -eq 6
+          test "$(find references/images -type f | wc -l)" -eq 23
+          ! grep -R '!\[\[' SKILL.md references/*.md
